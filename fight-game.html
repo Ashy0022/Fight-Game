@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ashwani vs Kajal - Mini Fight</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    .screen {
+      display: none;
+      margin-top: 40px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    .fighters {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      margin-top: 40px;
+    }
+
+    .fighter-card {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 150px;
+    }
+
+    .fighter-card:hover {
+      transform: scale(1.1);
+      background: rgba(255,255,255,0.2);
+    }
+
+    .arena {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-top: 50px;
+    }
+
+    .fighter {
+      width: 200px;
+    }
+
+    .health-bar {
+      width: 200px;
+      height: 20px;
+      background: red;
+      border-radius: 10px;
+      margin: 10px auto;
+      overflow: hidden;
+    }
+
+    .health {
+      height: 100%;
+      background: limegreen;
+      width: 100%;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .attack { background: #ff4d4d; }
+    .heal { background: #4dff88; }
+  </style>
+</head>
+<body>
+
+<h1>⚔️ Ashwani vs Kajal ⚔️</h1>
+
+<!-- Fighter Selection Screen -->
+<div id="selectScreen" class="screen active">
+  <h2>Choose Your Fighter</h2>
+  <div class="fighters">
+    <div class="fighter-card" onclick="selectFighter('Ashwani')">
+      <h3>🧔 Ashwani</h3>
+      <p>Power: 🔥🔥🔥🔥🔥</p>
+    </div>
+
+    <div class="fighter-card" onclick="selectFighter('Kajal')">
+      <h3>👩 Kajal</h3>
+      <p>Power: 🔥🔥</p>
+    </div>
+  </div>
+</div>
+
+<!-- Fight Screen -->
+<div id="fightScreen" class="screen">
+
+  <div class="arena">
+    <div>
+      <h3 id="playerName"></h3>
+      <div class="health-bar"><div id="playerHealth" class="health"></div></div>
+    </div>
+
+    <h2>VS</h2>
+
+    <div>
+      <h3 id="enemyName"></h3>
+      <div class="health-bar"><div id="enemyHealth" class="health"></div></div>
+    </div>
+  </div>
+
+  <div>
+    <button class="attack" onclick="attack()">⚔️ Attack</button>
+    <button class="heal" onclick="heal()">💚 Heal</button>
+  </div>
+
+  <h2 id="result"></h2>
+</div>
+
+<script>
+  let player = "";
+  let enemy = "";
+
+  let playerHP = 100;
+  let enemyHP = 100;
+
+  function selectFighter(name) {
+    player = name;
+    enemy = name === "Ashwani" ? "Kajal" : "Ashwani";
+
+    document.getElementById("playerName").innerText = player;
+    document.getElementById("enemyName").innerText = enemy;
+
+    document.getElementById("selectScreen").classList.remove("active");
+    document.getElementById("fightScreen").classList.add("active");
+  }
+
+  function attack() {
+    if (playerHP <= 0 || enemyHP <= 0) return;
+
+    // Ashwani strong, Kajal weak
+    let playerDamage = player === "Ashwani" ? rand(18, 25) : rand(8, 12);
+    let enemyDamage = enemy === "Ashwani" ? rand(18, 25) : rand(8, 12);
+
+    enemyHP -= playerDamage;
+    playerHP -= enemyDamage;
+
+    updateHealth();
+    checkWinner();
+  }
+
+  function heal() {
+    if (playerHP <= 0) return;
+    playerHP += 10;
+    if (playerHP > 100) playerHP = 100;
+    updateHealth();
+  }
+
+  function updateHealth() {
+    document.getElementById("playerHealth").style.width = playerHP + "%";
+    document.getElementById("enemyHealth").style.width = enemyHP + "%";
+  }
+
+  function checkWinner() {
+    if (playerHP <= 0 && enemyHP <= 0) {
+      showResult("🤝 It's a Draw!");
+    } else if (playerHP <= 0) {
+      showResult("💀 " + enemy + " Wins!");
+    } else if (enemyHP <= 0) {
+      showResult("🏆 " + player + " Wins!");
+    }
+  }
+
+  function showResult(text) {
+    document.getElementById("result").innerText = text;
+  }
+
+  function rand(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+</script>
+
+</body>
+</html>
